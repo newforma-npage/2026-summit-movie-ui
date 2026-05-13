@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vojo — Newforma Konekt</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #4688f4;
+      --blue-dark:   #255492;
+      --red:         #ec5645;
+      --red-dark:    #CE3631;
+      --grey-bg:     #f5f5f5;
+      --grey-border: #e9e9e9;
+      --grey-text:   #555;
+      --white:       #ffffff;
+      --nav-height:  90px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--grey-bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      height: var(--nav-height);
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-border);
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    nav img.nav-logo {
+      height: 52px;
+      width: auto;
+    }
+
+    nav .nav-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--grey-border);
+    }
+
+    nav .nav-product {
+      font-size: 22px;
+      color: var(--grey-text);
+      letter-spacing: 0.01em;
+    }
+
+    nav .nav-spacer { flex: 1; }
+
+    nav .nav-badge {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--blue);
+      padding: 6px 14px;
+      border-radius: 4px;
+    }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--grey-border);
+      border-radius: 6px;
+      padding: clamp(32px, 8vw, 100px) clamp(20px, 8vw, 100px) clamp(28px, 6vw, 80px);
+      max-width: 1000px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+
+    .vojo-title {
+      font-size: clamp(36px, 9vw, 80px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      color: #1a1a2e;
+      margin-bottom: 10px;
+    }
+
+    .vojo-subtitle {
+      font-size: clamp(11px, 2vw, 18px);
+      color: #999;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: clamp(36px, 6vw, 72px);
+    }
+
+    /* ── TOGGLE TRACK ── */
+    .toggle-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(16px, 3vw, 28px);
+      cursor: pointer;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .toggle-track {
+      position: relative;
+      width: clamp(280px, 85vw, 720px);
+      height: clamp(60px, 14vw, 120px);
+      border-radius: 120px;
+      background: #eef2f8;
+      border: 2px solid var(--grey-border);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      transition: border-color 0.35s;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* sliding pill knob */
+    .toggle-knob {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: calc(50% - 14px);
+      height: calc(100% - 18px);
+      border-radius: 50px;
+      background: var(--blue);
+      box-shadow: 0 4px 16px rgba(70, 136, 244, 0.4);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.35s;
+      z-index: 1;
+    }
+
+    .toggle-wrap[data-mode="action"] .toggle-knob {
+      transform: translateX(calc(100% + 10px));
+      background: var(--red);
+      box-shadow: 0 4px 16px rgba(236, 86, 69, 0.45);
+    }
+
+    /* label halves */
+    .toggle-label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 1.5vw, 14px);
+      font-size: clamp(11px, 2.8vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+      transition: color 0.25s;
+    }
+
+    .toggle-label .icon { font-size: clamp(16px, 3.5vw, 32px); }
+
+    /* active label = white, inactive = muted */
+    .toggle-wrap[data-mode="discussion"] .label-discussion { color: var(--white); }
+    .toggle-wrap[data-mode="discussion"] .label-action     { color: #aab4c8; }
+    .toggle-wrap[data-mode="action"]     .label-action     { color: var(--white); }
+    .toggle-wrap[data-mode="action"]     .label-discussion { color: #aab4c8; }
+
+    /* ominous blink when switching to action */
+    @keyframes ominousBlink {
+      0%   { opacity: 1; }
+      25%  { opacity: 0; }
+      50%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    .toggle-wrap[data-mode="action"].blink .toggle-knob {
+      animation: ominousBlink 0.6s ease-out;
+    }
+
+    /* action pulse on track border */
+    @keyframes trackPulse {
+      0%, 100% { border-color: var(--grey-border); }
+      50%       { border-color: var(--red); }
+    }
+
+    .toggle-wrap[data-mode="action"] .toggle-track {
+      border-color: rgba(236,86,69,0.4);
+      animation: trackPulse 2.8s ease-in-out infinite;
+    }
+
+    /* focus ring (keyboard) */
+    .toggle-wrap:focus-visible .toggle-track {
+      outline: 3px solid rgba(70,136,244,0.5);
+      outline-offset: 3px;
+    }
+
+    /* ── DESCRIPTION ── */
+    .mode-description {
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-label {
+      font-size: clamp(20px, 4.5vw, 36px);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .toggle-wrap[data-mode="discussion"] ~ .mode-description .mode-label { color: var(--blue); }
+    .toggle-wrap[data-mode="action"]     ~ .mode-description .mode-label { color: var(--red); }
+
+    .mode-tagline {
+      font-size: clamp(13px, 2.5vw, 22px);
+      color: var(--grey-text);
+    }
+
+    /* ── HINT ── */
+    .hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #bbb;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 12px;
+      color: #bbb;
+      letter-spacing: 0.03em;
+    }
+
+    footer span {
+      color: #999;
+      font-weight: 500;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 480px) {
+      :root { --nav-height: 60px; }
+
+      nav {
+        padding: 0 16px;
+        gap: 12px;
+      }
+
+      nav img.nav-logo { height: 32px; }
+
+      nav .nav-product { font-size: 14px; }
+
+      nav .nav-badge {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+
+      nav .nav-divider { height: 28px; }
+
+      main { padding: 20px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <!-- Newforma Konekt logo -->
+    <img class="nav-logo" src="https://konekt.help.newforma.com/wp-content/uploads/NF_Konekt_4c_L-1.png" alt="Newforma Konekt">
+    <div class="nav-divider"></div>
+    <span class="nav-product">AI Settings</span>
+    <div class="nav-spacer"></div>
+    <span class="nav-badge">Beta</span>
+  </nav>
+
+  <main>
+    <div class="card">
+      <div class="vojo-title">Vojo</div>
+      <div class="vojo-subtitle">Powerful AI &nbsp;·&nbsp; Two modes &nbsp;·&nbsp; One responsible toggle</div>
+
+      <div
+        class="toggle-wrap"
+        id="toggle"
+        role="switch"
+        tabindex="0"
+        data-mode="discussion"
+        aria-checked="false"
+        aria-label="Vojo mode: Discussion or Action"
+      >
+        <div class="toggle-track">
+          <div class="toggle-knob"></div>
+          <div class="toggle-label label-discussion">
+            <span class="icon">🗣️</span>
+            <span>Discussion</span>
+          </div>
+          <div class="toggle-label label-action">
+            <span class="icon">⚡</span>
+            <span>Action</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-description" id="modeDesc" aria-live="polite">
+        <div class="mode-label" id="modeLabel">Discussion Mode</div>
+        <div class="mode-tagline" id="modeTagline">Vojo thinks with you.</div>
+      </div>
+
+      <div class="hint">Click the toggle or press <kbd>Space</kbd> to switch modes</div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Captain Newforma approved.</span> &nbsp;·&nbsp; Always check the mode.
+  </footer>
+
+  <script>
+    const toggle   = document.getElementById('toggle');
+    const modeLabel   = document.getElementById('modeLabel');
+    const modeTagline = document.getElementById('modeTagline');
+
+    const MODES = {
+      discussion: {
+        label:   'Discussion Mode',
+        tagline: 'Vojo thinks with you.',
+        checked: false,
+      },
+      action: {
+        label:   'Action Mode',
+        tagline: 'Vojo does it for you.',
+        checked: true,
+      },
+    };
+
+    function setMode(mode, animate) {
+      toggle.dataset.mode = mode;
+      toggle.setAttribute('aria-checked', String(MODES[mode].checked));
+      modeLabel.textContent   = MODES[mode].label;
+      modeTagline.textContent = MODES[mode].tagline;
+
+      if (mode === 'action' && animate) {
+        toggle.classList.remove('blink');
+        void toggle.offsetWidth; // force reflow to restart animation
+        toggle.classList.add('blink');
+      } else {
+        toggle.classList.remove('blink');
+      }
+    }
+
+    function flip() {
+      const next = toggle.dataset.mode === 'discussion' ? 'action' : 'discussion';
+      setMode(next, true);
+    }
+
+    toggle.addEventListener('click', flip);
+
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flip();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === ' ' && document.activeElement !== toggle) {
+        e.preventDefault();
+        flip();
+      }
+    });
+  </script>
+
+</body>
+</html>

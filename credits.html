@@ -1,0 +1,435 @@
+<!-- Newforma Konekt Summit 2026 — End Credits -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credits — Newforma Konekt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cyan:   #00e5ff;
+      --blue:   #4688f4;
+      --dim:    #4a7a8a;
+      --glow:   0 0 8px #00e5ff99, 0 0 24px #00e5ff44;
+      --scroll-duration: 8s;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+    }
+
+    /* ── STARFIELD ── */
+    .stars, .stars2, .stars3 {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stars  { background: transparent; animation: moveStars  80s linear infinite; }
+    .stars2 { background: transparent; animation: moveStars  120s linear infinite; animation-delay: -40s; }
+    .stars3 { background: transparent; animation: moveStars2 60s linear infinite; }
+
+    .stars::after, .stars2::after, .stars3::after {
+      content: '';
+      position: absolute;
+      inset: -100%;
+      background-image:
+        radial-gradient(1px 1px at 10%  15%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 25%  40%, #adf 0%, transparent 100%),
+        radial-gradient(1px 1px at 40%  70%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 55%  20%, #cef 0%, transparent 100%),
+        radial-gradient(1px 1px at 70%  55%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 85%  85%, #adf 0%, transparent 100%),
+        radial-gradient(1px 1px at  5%  90%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 18%  60%, #cef 0%, transparent 100%),
+        radial-gradient(1px 1px at 33%   5%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 48%  35%, #adf 0%, transparent 100%),
+        radial-gradient(1px 1px at 63%  80%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 78%  10%, #cef 0%, transparent 100%),
+        radial-gradient(1px 1px at 92%  45%, #fff 0%, transparent 100%),
+        radial-gradient(2px 2px at 12%  75%, #9df 0%, transparent 100%),
+        radial-gradient(2px 2px at 37%  50%, #fff 0%, transparent 100%),
+        radial-gradient(2px 2px at 62%   25%, #9df 0%, transparent 100%),
+        radial-gradient(2px 2px at 87%  95%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 22%  30%, #cef 0%, transparent 100%),
+        radial-gradient(1px 1px at 57%  65%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 72%  40%, #adf 0%, transparent 100%),
+        radial-gradient(1px 1px at  8%  50%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 44%  88%, #cef 0%, transparent 100%),
+        radial-gradient(1px 1px at 96%  20%, #fff 0%, transparent 100%),
+        radial-gradient(1px 1px at 30%  95%, #adf 0%, transparent 100%),
+        radial-gradient(1px 1px at 80%  70%, #fff 0%, transparent 100%);
+      background-size: 200% 200%;
+    }
+
+    @keyframes moveStars  { from { transform: translateY(0); } to { transform: translateY(50%); } }
+    @keyframes moveStars2 { from { transform: translateX(0); } to { transform: translateX(30%); } }
+
+    /* ── SCANLINES ── */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,0.18) 3px,
+        rgba(0,0,0,0.18) 4px
+      );
+      z-index: 10;
+    }
+
+    /* ── VIGNETTE ── */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.85) 100%);
+      z-index: 5;
+    }
+
+    /* ── TOP / BOTTOM FADE MASKS ── */
+    .fade-top, .fade-bottom {
+      position: fixed;
+      left: 0; right: 0;
+      height: 140px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .fade-top    { top: 0;    background: linear-gradient(to bottom, #000 0%, transparent 100%); }
+    .fade-bottom { bottom: 0; background: linear-gradient(to top,    #000 0%, transparent 100%); }
+
+    /* ── SCROLL STAGE ── */
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 15;
+    }
+
+    .credits-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 60px;
+      animation: scrollUp var(--scroll-duration) linear 0.5s forwards;
+      will-change: transform;
+    }
+
+    @keyframes scrollUp {
+      from { transform: translateY(100vh); }
+      to   { transform: translateY(-100%); }
+    }
+
+    /* ── HEADER ── */
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    .logo-wrap img {
+      height: 64px;
+      filter: brightness(0) invert(1) drop-shadow(0 0 12px var(--cyan));
+      margin-bottom: 20px;
+    }
+
+    .presents {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.35em;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    /* ── MOVIE TITLE ── */
+    .movie-title {
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      text-shadow: var(--glow);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .movie-tagline {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      color: var(--dim);
+      margin-bottom: 80px;
+      text-align: center;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 320px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 8px var(--cyan);
+      margin: 48px 0;
+    }
+
+    .divider-sm {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--dim), transparent);
+      margin: 24px 0;
+    }
+
+    /* ── CREDIT BLOCK ── */
+    .credit-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 44px;
+      text-align: center;
+    }
+
+    .credit-role {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+
+    .credit-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 12px rgba(255,255,255,0.3);
+    }
+
+    .credit-name.multi {
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    /* ── SPECIAL: DIRECTOR ── */
+    .credit-block.director .credit-role {
+      color: var(--cyan);
+      font-size: 12px;
+      letter-spacing: 0.5em;
+    }
+    .credit-block.director .credit-name {
+      font-size: 32px;
+      color: var(--cyan);
+      text-shadow: var(--glow);
+      letter-spacing: 0.25em;
+    }
+
+    /* ── END GLYPH ── */
+    .end-glyph {
+      font-size: 36px;
+      color: var(--cyan);
+      text-shadow: var(--glow);
+      margin: 20px 0 12px;
+      letter-spacing: 0.3em;
+    }
+
+    .end-text {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: var(--dim);
+      margin-bottom: 80px;
+      text-align: center;
+      line-height: 2;
+    }
+
+    /* ── SUMMIT TAG ── */
+    .summit-tag {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .summit-tag img {
+      height: 100px;
+      width: auto;
+      filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.35));
+    }
+
+    .summit-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    /* ── HEX CORNER DECORATIONS ── */
+    .corner {
+      position: fixed;
+      z-index: 25;
+      opacity: 0.4;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      letter-spacing: 0.1em;
+    }
+    .corner.tl { top: 16px; left: 20px; }
+    .corner.tr { top: 16px; right: 20px; text-align: right; }
+    .corner.bl { bottom: 16px; left: 20px; }
+    .corner.br { bottom: 16px; right: 20px; text-align: right; }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div class="fade-top"></div>
+  <div class="fade-bottom"></div>
+
+  <!-- corner HUD decorations -->
+  <div class="corner tl">NK-2026<br>BUILD 7.4.1</div>
+  <div class="corner tr">SUMMIT<br>SEQUENCE END</div>
+  <div class="corner bl">© NEWFORMA INC.</div>
+  <div class="corner br">ALL RIGHTS<br>RESERVED</div>
+
+  <div class="stage">
+    <div class="credits-track">
+
+      <!-- HEADER -->
+      <div class="logo-wrap">
+        <img src="https://konekt.help.newforma.com/wp-content/uploads/NF_Konekt_4c_L-1.png" alt="Newforma Konekt">
+        <span class="presents">presents</span>
+      </div>
+
+      <div class="movie-title">Vojo</div>
+      <div class="movie-tagline">Powerful AI &nbsp;·&nbsp; Two Modes &nbsp;·&nbsp; One Responsible Toggle</div>
+
+      <div class="divider"></div>
+
+      <!-- DIRECTOR — special treatment, top billing -->
+      <div class="credit-block director">
+        <div class="credit-role">Directed by</div>
+        <div class="credit-name">Gabriel Parrot</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="credit-block">
+        <div class="credit-role">Screen Writers</div>
+        <div class="credit-name multi">David Carrier<br>Nicolas Lauzon<br>Dom Kemal<br>Olivier Laperriere</div>
+      </div>
+
+      <div class="divider-sm"></div>
+
+      <div class="credit-block">
+        <div class="credit-role">Actors</div>
+        <div class="credit-name multi">Keith Rolandelli<br>Ariel Cohen</div>
+      </div>
+
+      <div class="divider-sm"></div>
+
+      <div class="credit-block">
+        <div class="credit-role">Camera Crew</div>
+        <div class="credit-name">Shivam Kakde</div>
+      </div>
+
+      <div class="divider-sm"></div>
+
+      <div class="credit-block">
+        <div class="credit-role">Sound Crew</div>
+        <div class="credit-name multi">Ryan Couture<br>Emile Lin</div>
+      </div>
+
+      <div class="divider-sm"></div>
+
+      <div class="credit-block">
+        <div class="credit-role">Light Crew</div>
+        <div class="credit-name">Jessica Tackett</div>
+      </div>
+
+      <div class="divider-sm"></div>
+
+      <div class="credit-block">
+        <div class="credit-role">Make Up &amp; Costumes</div>
+        <div class="credit-name">Thierry Le Meur</div>
+      </div>
+
+      <div class="divider-sm"></div>
+
+      <div class="credit-block">
+        <div class="credit-role">Production Designer</div>
+        <div class="credit-name">Simon Gagnon</div>
+      </div>
+
+      <div class="divider-sm"></div>
+
+      <div class="credit-block">
+        <div class="credit-role">Editors &amp; Post Production</div>
+        <div class="credit-name multi">Brandon Greet<br>Daniel Jussaume<br>Etienne Matteau<br>Guillaume Thivierge<br>Olivier Laperriere</div>
+      </div>
+
+      <div class="divider-sm"></div>
+
+      <div class="credit-block">
+        <div class="credit-role">Production Assistant</div>
+        <div class="credit-name">Nathanael Page</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- END GLYPH -->
+      <div class="end-glyph">✦ ✦ ✦</div>
+      <div class="end-text">No AI was harmed in the making of this film.<br>Toggle responsibly.</div>
+
+      <div class="divider"></div>
+
+      <!-- SUMMIT TAG -->
+      <div class="summit-tag">
+        <img src="https://library.newforma.com/files/6636365a-f7b4-5828-84ff-63297c69e2a5?account_id=1B93EA99-B785-4DF1-AB8C8B42823A3DC4&expiry=1779299080496&signature=2On4ph00VBDHstaCMjTRDv7d995fJyCIQcktvjC5fYC39P%2FMusEC9CL0mG25w316mlBW20xU2%2FHVPcXA8ZctBQ%3D%3D&version=a0b1ec4b" alt="Newforma 2026 Tech Summit">
+        <div class="summit-label">Newforma 2026 Tech Summit</div>
+      </div>
+
+      <div style="height: 80px;"></div>
+
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      const track = document.querySelector('.credits-track');
+      // end position: bottom of track sits exactly at top of screen
+      const endY = -(track.scrollHeight);
+      const totalTravel = window.innerHeight + track.scrollHeight;
+      const duration = Math.min(14, Math.max(6, (totalTravel / 2000) * 8));
+
+      // inject keyframe with precise pixel end value
+      const style = document.createElement('style');
+      style.textContent = `@keyframes scrollUp { from { transform: translateY(100vh); } to { transform: translateY(${endY}px); } }`;
+      document.head.appendChild(style);
+
+      track.style.animationDuration = duration + 's';
+    });
+  </script>
+
+</body>
+</html>
